@@ -1,0 +1,110 @@
+<footer id="contacto" class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="row">
+                <!-- Brand Section -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-brand">
+                        <div class="brand-logo">
+                            <i class="bi bi-tools me-2"></i>
+                            <span class="brand-name">TechMarket</span>
+                        </div>
+                        <p class="brand-description">
+                            La plataforma líder que conecta clientes con los mejores técnicos especializados.
+                            Encuentra soluciones rápidas, confiables y profesionales para todas tus necesidades
+                            técnicas.
+                        </p>
+
+                        <!-- Social Links -->
+                        <div class="social-links">
+                            <a *ngFor="let social of socialLinks" [href]="social.link" [title]="social.name"
+                                target="_blank" rel="noopener noreferrer" class="social-link">
+                                <i [class]="social.icon"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h5 class="footer-title">Plataforma</h5>
+                        <ul class="footer-links">
+                            <li *ngFor="let link of footerLinks.platform">
+                                <a [href]="link.link" (click)="link.link.startsWith('#') && scrollToSection(link.link)"
+                                    class="footer-link">
+                                    {{ link.label }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Support Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h5 class="footer-title">Soporte</h5>
+                        <ul class="footer-links">
+                            <li *ngFor="let link of footerLinks.support">
+                                <a [href]="link.link" class="footer-link">
+                                    {{ link.label }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h5 class="footer-title">Legal</h5>
+                        <ul class="footer-links">
+                            <li *ngFor="let link of footerLinks.legal">
+                                <a [href]="link.link" class="footer-link">
+                                    {{ link.label }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h5 class="footer-title">Newsletter</h5>
+                        <p class="newsletter-text">
+                            Recibe las últimas noticias y actualizaciones de TechMarket.
+                        </p>
+                        <form class="newsletter-form">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Tu email"
+                                    aria-label="Email para newsletter">
+                                <button class="btn btn-primary" type="submit" title="Suscribirse al newsletter">
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="copyright">
+                        <p>&copy; {{ currentYear }} TechMarket. Todos los derechos reservados.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="footer-bottom-links">
+                        <a routerLink="/auth/login" class="bottom-link">Iniciar Sesión</a>
+                        <a routerLink="/auth/register" class="bottom-link">Registrarse</a>
+                        <a href="#" class="bottom-link">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

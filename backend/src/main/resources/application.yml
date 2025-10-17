@@ -1,0 +1,234 @@
+# =================================================================
+# CONFIGURACIÓN SPRING BOOT - MARKETPLACE SERVICIOS TÉCNICOS
+# =================================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# =================================================================
+# CONFIGURACIÓN DE BASE DE DATOS
+# =================================================================
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/marketplace_servicios?serverTimezone=America/Mexico_City&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        show_sql: false
+    show-sql: false
+    
+  # =================================================================
+  # CONFIGURACIÓN DE JACKSON
+  # =================================================================
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: NON_NULL
+    
+  # =================================================================
+  # CONFIGURACIÓN DE EMAIL
+  # =================================================================
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME:marketplace@example.com}
+    password: ${EMAIL_PASSWORD:password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            
+  # =================================================================
+  # CONFIGURACIÓN DE ARCHIVOS
+  # =================================================================
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# =================================================================
+# CONFIGURACIÓN JWT
+# =================================================================
+jwt:
+  secret: ${JWT_SECRET:miClaveSecretaMuySeguraParaJWTQueDebeSerMuyLargaYCompleja123456789}
+  expiration: ${JWT_EXPIRATION:86400000} # 24 horas en milisegundos
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # 7 días en milisegundos
+
+# =================================================================
+# CONFIGURACIÓN DE LA APLICACIÓN
+# =================================================================
+app:
+  name: Marketplace Servicios Técnicos
+  version: 1.0.0
+  description: Plataforma para conectar clientes con técnicos especializados
+  
+  # URLs del frontend
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:4200}
+    allowed-origins:
+      - http://localhost:4200
+      - http://localhost:3000
+      - https://marketplace-servicios.com
+      
+  # Configuración de archivos
+  upload:
+    path: ${UPLOAD_PATH:./uploads}
+    max-size: 10485760 # 10MB
+    allowed-types:
+      - image/jpeg
+      - image/png
+      - image/gif
+      - image/webp
+      
+  # Configuración de notificaciones
+  notifications:
+    email:
+      enabled: ${EMAIL_NOTIFICATIONS_ENABLED:true}
+      from: ${EMAIL_FROM:noreply@marketplace-servicios.com}
+    sms:
+      enabled: ${SMS_NOTIFICATIONS_ENABLED:false}
+      
+  # Configuración de comisiones
+  commission:
+    percentage: ${COMMISSION_PERCENTAGE:10.0}
+    
+  # Configuración de límites
+  limits:
+    min-service-price: ${MIN_SERVICE_PRICE:200.0}
+    max-service-price: ${MAX_SERVICE_PRICE:50000.0}
+    max-images-per-service: ${MAX_IMAGES_PER_SERVICE:5}
+    review-days-limit: ${REVIEW_DAYS_LIMIT:30}
+
+# =================================================================
+# CONFIGURACIÓN DE LOGGING
+# =================================================================
+logging:
+  level:
+    com.marketplace.servicios: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/marketplace-servicios.log
+    max-size: 10MB
+    max-history: 30
+
+# =================================================================
+# CONFIGURACIÓN DE DOCUMENTACIÓN (OpenAPI)
+# =================================================================
+springdoc:
+  api-docs:
+    path: /docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  info:
+    title: Marketplace Servicios Técnicos API
+    description: API REST para el sistema de marketplace de servicios técnicos
+    version: 1.0.0
+    contact:
+      name: Marketplace Team
+      email: support@marketplace-servicios.com
+    license:
+      name: MIT License
+      url: https://opensource.org/licenses/MIT
+
+# =================================================================
+# CONFIGURACIÓN DE MANAGEMENT (ACTUATOR)
+# =================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+    git:
+      mode: full
+
+# =================================================================
+# CONFIGURACIÓN POR PERFIL
+# =================================================================
+---
+spring:
+  config:
+    activate:
+      on-profile: development
+      
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        
+logging:
+  level:
+    root: INFO
+    com.marketplace.servicios: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+      
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        
+logging:
+  level:
+    root: WARN
+    com.marketplace.servicios: INFO
+    
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+      
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    
+  h2:
+    console:
+      enabled: true

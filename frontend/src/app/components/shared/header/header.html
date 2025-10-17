@@ -1,0 +1,108 @@
+<header class="tech-header">
+    <div class="header-container">
+
+        <!-- Brand Section -->
+        <div class="brand-section">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+                <div class="brand-content">
+                    <h1 class="brand-title">TechMarket</h1>
+                    <span class="brand-tagline">Servicios Técnicos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Section -->
+        <nav class="main-navigation" [class.nav-open]="isMenuOpen">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a (click)="navigateToSection('inicio')" [class.active]="isCurrentSection('inicio')"
+                        class="nav-link">
+                        <i class="bi bi-house-door"></i>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a (click)="navigateToSection('servicios')" [class.active]="isCurrentSection('servicios')"
+                        class="nav-link">
+                        <i class="bi bi-gear-wide-connected"></i>
+                        <span>Servicios</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a (click)="navigateToSection('como-funciona')" [class.active]="isCurrentSection('como-funciona')"
+                        class="nav-link">
+                        <i class="bi bi-lightbulb"></i>
+                        <span>Cómo Funciona</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a (click)="navigateToSection('testimonios')" [class.active]="isCurrentSection('testimonios')"
+                        class="nav-link">
+                        <i class="bi bi-chat-square-quote"></i>
+                        <span>Testimonios</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a (click)="navigateToSection('contacto')" [class.active]="isCurrentSection('contacto')"
+                        class="nav-link">
+                        <i class="bi bi-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Auth Section -->
+        <div class="auth-section">
+            <!-- Not Authenticated -->
+            <ng-container *ngIf="!isAuthenticated">
+                <a routerLink="/auth/login" class="btn btn-login" (click)="closeMenu()">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Iniciar Sesión</span>
+                </a>
+                <a routerLink="/auth/register" class="btn btn-register" (click)="closeMenu()">
+                    <i class="bi bi-person-plus-fill"></i>
+                    <span>Registrarse</span>
+                </a>
+            </ng-container>
+
+            <!-- Authenticated -->
+            <div *ngIf="isAuthenticated && currentUser" class="user-menu">
+                <button class="user-button" (click)="toggleDropdown()">
+                    <div class="user-avatar">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">{{ getUserDisplayName() }}</span>
+                        <span class="user-role">{{ getRoleDisplayName() }}</span>
+                    </div>
+                    <i class="bi bi-chevron-down dropdown-arrow" [class.rotated]="isDropdownOpen"></i>
+                </button>
+
+                <div class="dropdown-menu" *ngIf="isDropdownOpen">
+                    <button class="dropdown-item" (click)="navigateToDashboard()">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Mi Dashboard</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item logout" (click)="logout()">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Cerrar Sesión</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen"
+            aria-label="Toggle navigation menu">
+            <span class="toggle-line"></span>
+            <span class="toggle-line"></span>
+            <span class="toggle-line"></span>
+        </button>
+
+    </div>
+</header>

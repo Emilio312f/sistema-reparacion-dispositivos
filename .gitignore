@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+frontend/dist/
+backend/target/
+*.class
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Java specific
+*.jar
+*.war
+*.ear
+
+# Angular specific
+frontend/.angular/
+frontend/coverage/
+
+# Database
+*.db
+*.sqlite
+*.sql.backup

@@ -1,0 +1,522 @@
+<div class="landing-page">
+    <app-header></app-header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-animation">
+            <div class="floating-elements">
+                <div class="floating-element element-1"></div>
+                <div class="floating-element element-2"></div>
+                <div class="floating-element element-3"></div>
+                <div class="floating-element element-4"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <!-- Left Content -->
+                <div class="hero-left" data-aos="fade-right" data-aos-duration="1000" data-aos-easing="ease-out-cubic">
+                    <h1 class="hero-title">
+                        Conectamos
+                        <span class="gradient-text">Expertos Técnicos</span>
+                        con Clientes que Necesitan
+                        <span class="highlight-text">Soluciones Confiables</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Encuentra técnicos especializados en tecnología, reparaciones y servicios profesionales.
+                        Soluciones rápidas y confiables para todos tus proyectos técnicos.
+                    </p>
+
+                    <!-- Compact Stats -->
+                    <div class="hero-stats">
+                        <div class="stat-item" *ngFor="let stat of stats">
+                            <span class="stat-number">{{ stat.number }}</span>
+                            <div class="stat-label">{{ stat.label }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="hero-actions">
+                        <a routerLink="/auth/register" class="btn btn-primary-tech">
+                            <i class="bi bi-person-plus-fill"></i>
+                            Comenzar Ahora
+                        </a>
+                        <button class="btn btn-outline-tech" (click)="scrollToSection('servicios')">
+                            <i class="bi bi-play-circle-fill"></i>
+                            Ver Servicios
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Content - Tech Showcase -->
+                <div class="hero-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200"
+                    data-aos-easing="ease-out-cubic">
+                    <div class="tech-showcase">
+                        <!-- Central Tech Hub -->
+                        <div class="tech-hub">
+                            <i class="bi bi-cpu-fill"></i>
+                        </div>
+
+                        <!-- Orbiting Tech Icons -->
+                        <div class="tech-orbit">
+                            <div class="tech-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <div class="tech-icon">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <div class="tech-icon">
+                                <i class="bi bi-wifi"></i>
+                            </div>
+                            <div class="tech-icon">
+                                <i class="bi bi-gear-wide-connected"></i>
+                            </div>
+                            <div class="tech-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div class="tech-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+                        </div>
+
+                        <!-- Connecting Circle -->
+                        <div class="tech-connections"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-badge">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    <span>Nuestros Servicios</span>
+                </div>
+                <h2 class="section-title">Servicios Técnicos Especializados</h2>
+                <p class="section-description">
+                    Conectamos a los mejores técnicos especializados con clientes que buscan
+                    soluciones profesionales y confiables en diferentes áreas tecnológicas.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" *ngFor="let service of services; let i = index">
+                    <div class="service-card" data-aos="fade-up" [attr.data-aos-delay]="i * 150" data-aos-duration="800"
+                        data-aos-easing="ease-out-cubic">
+                        <div class="service-icon">
+                            <i [class]="service.icon"></i>
+                        </div>
+                        <div class="service-content">
+                            <h4 class="service-title">{{ service.title }}</h4>
+                            <p class="service-description">{{ service.description }}</p>
+                            <div class="service-features">
+                                <span class="feature-tag" *ngFor="let feature of service.features">
+                                    {{ feature }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="service-action">
+                            <a routerLink="/auth/register" class="btn btn-outline-tech">
+                                Encontrar Técnicos
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="features-visual" data-aos="fade-right">
+                        <div class="modern-showcase">
+                            <!-- Mobile App Mockup -->
+                            <div class="phone-mockup">
+                                <div class="phone-frame">
+                                    <!-- Phone Screen -->
+                                    <div class="phone-screen">
+                                        <!-- Status Bar -->
+                                        <div class="status-bar">
+                                            <div class="status-left">
+                                                <span class="time">9:41</span>
+                                            </div>
+                                            <div class="status-right">
+                                                <i class="bi bi-wifi"></i>
+                                                <i class="bi bi-reception-4"></i>
+                                                <i class="bi bi-battery-full"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- App Header -->
+                                        <div class="app-header">
+                                            <div class="header-avatar">
+                                                <i class="bi bi-person-circle"></i>
+                                            </div>
+                                            <div class="header-text">
+                                                <h4>¡Hola, Carlos!</h4>
+                                                <p>Encuentra tu técnico ideal</p>
+                                            </div>
+                                            <div class="header-notifications">
+                                                <i class="bi bi-bell-fill"></i>
+                                                <span class="notification-badge">3</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Search Bar -->
+                                        <div class="search-container">
+                                            <div class="search-bar">
+                                                <i class="bi bi-search"></i>
+                                                <input type="text" placeholder="¿Qué necesitas reparar?" readonly>
+                                                <i class="bi bi-mic-fill"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- Service Cards -->
+                                        <div class="service-grid">
+                                            <div class="service-item active">
+                                                <i class="bi bi-laptop"></i>
+                                                <span>Computadoras</span>
+                                            </div>
+                                            <div class="service-item">
+                                                <i class="bi bi-phone"></i>
+                                                <span>Móviles</span>
+                                            </div>
+                                            <div class="service-item">
+                                                <i class="bi bi-tv"></i>
+                                                <span>TV & Audio</span>
+                                            </div>
+                                            <div class="service-item">
+                                                <i class="bi bi-house-gear"></i>
+                                                <span>Hogar</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Technician Cards -->
+                                        <div class="technician-list">
+                                            <div class="tech-card featured">
+                                                <div class="tech-avatar">
+                                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2300e5ff'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-family='Arial' font-size='16' font-weight='bold'%3EAR%3C/text%3E%3C/svg%3E"
+                                                        alt="Ana">
+                                                    <div class="online-indicator"></div>
+                                                </div>
+                                                <div class="tech-info">
+                                                    <h5>Ana Rodríguez</h5>
+                                                    <p>Especialista en Laptops</p>
+                                                    <div class="tech-rating">
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <span>4.9</span>
+                                                        <span class="reviews">(127 reviews)</span>
+                                                    </div>
+                                                </div>
+                                                <div class="tech-price">
+                                                    <span class="price">$45/hr</span>
+                                                    <button class="contact-btn" title="Contactar a Ana Rodríguez">
+                                                        <i class="bi bi-chat-dots"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="tech-card">
+                                                <div class="tech-avatar">
+                                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%231565c0'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-family='Arial' font-size='16' font-weight='bold'%3EMT%3C/text%3E%3C/svg%3E"
+                                                        alt="Miguel">
+                                                </div>
+                                                <div class="tech-info">
+                                                    <h5>Miguel Torres</h5>
+                                                    <p>Reparación PC Gaming</p>
+                                                    <div class="tech-rating">
+                                                        <i class="bi bi-star-fill"></i>
+                                                        <span>4.8</span>
+                                                        <span class="reviews">(89 reviews)</span>
+                                                    </div>
+                                                </div>
+                                                <div class="tech-price">
+                                                    <span class="price">$40/hr</span>
+                                                    <button class="contact-btn" title="Contactar a Miguel Torres">
+                                                        <i class="bi bi-chat-dots"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Home Indicator -->
+                                    <div class="home-indicator"></div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Tech Elements -->
+                            <div class="floating-tech-elements">
+                                <div class="tech-badge badge-1" data-tech="React">
+                                    <i class="bi bi-filetype-jsx"></i>
+                                    <span>React</span>
+                                </div>
+                                <div class="tech-badge badge-2" data-tech="Node.js">
+                                    <i class="bi bi-server"></i>
+                                    <span>Node.js</span>
+                                </div>
+                                <div class="tech-badge badge-3" data-tech="Angular">
+                                    <i class="bi bi-code-square"></i>
+                                    <span>Angular</span>
+                                </div>
+                                <div class="tech-badge badge-4" data-tech="TypeScript">
+                                    <i class="bi bi-filetype-ts"></i>
+                                    <span>TypeScript</span>
+                                </div>
+                            </div>
+
+                            <!-- Code Animation -->
+                            <div class="code-animation">
+                                <div class="code-window">
+                                    <div class="window-header">
+                                        <div class="window-controls">
+                                            <span class="control close"></span>
+                                            <span class="control minimize"></span>
+                                            <span class="control maximize"></span>
+                                        </div>
+                                        <span class="window-title">TechMarket API</span>
+                                    </div>
+                                    <div class="code-content">
+                                        <div class="code-line">
+                                            <span class="line-number">1</span>
+                                            <span class="code-text">
+                                                <span class="keyword">const</span>
+                                                <span class="variable">findTechnician</span>
+                                                <span class="operator">=</span>
+                                                <span class="keyword">async</span>
+                                                <span class="operator">()</span>
+                                                <span class="operator">=></span>
+                                                <span class="operator">{{ '{' }}</span>
+                                            </span>
+                                        </div>
+                                        <div class="code-line">
+                                            <span class="line-number">2</span>
+                                            <span class="code-text">
+                                                <span class="keyword"> const</span>
+                                                <span class="variable">response</span>
+                                                <span class="operator">=</span>
+                                                <span class="keyword">await</span>
+                                                <span class="function">fetch</span>
+                                                <span class="operator">(</span>
+                                                <span class="string">'/api/technicians'</span>
+                                                <span class="operator">);</span>
+                                            </span>
+                                        </div>
+                                        <div class="code-line">
+                                            <span class="line-number">3</span>
+                                            <span class="code-text">
+                                                <span class="keyword"> return</span>
+                                                <span class="variable">response</span>
+                                                <span class="operator">.</span>
+                                                <span class="function">json</span>
+                                                <span class="operator">();</span>
+                                            </span>
+                                        </div>
+                                        <div class="code-line">
+                                            <span class="line-number">4</span>
+                                            <span class="code-text">
+                                                <span class="operator">{{ '}' }};</span>
+                                            </span>
+                                        </div>
+                                        <div class="typing-cursor">|</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="features-content" data-aos="fade-left">
+                        <div class="section-badge">
+                            <i class="bi bi-lightning-charge"></i>
+                            <span>Características</span>
+                        </div>
+                        <h2 class="section-title">¿Por Qué Elegir TechMarket?</h2>
+                        <p class="section-description">
+                            Nuestra plataforma ofrece características únicas que garantizan
+                            la mejor experiencia tanto para clientes como para técnicos.
+                        </p>
+
+                        <div class="features-list">
+                            <div class="feature-item" *ngFor="let feature of features; let i = index"
+                                data-aos="fade-right" [attr.data-aos-delay]="i * 100" data-aos-duration="600">
+                                <div class="feature-icon">
+                                    <i [class]="feature.icon"></i>
+                                </div>
+                                <div class="feature-info">
+                                    <h5>{{ feature.title }}</h5>
+                                    <p>{{ feature.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="como-funciona" class="how-it-works-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-badge">
+                    <i class="bi bi-lightbulb"></i>
+                    <span>Proceso Simple</span>
+                </div>
+                <h2 class="section-title">¿Cómo Funciona?</h2>
+                <p class="section-description">
+                    Nuestro proceso está diseñado para ser simple, rápido y efectivo.
+                    En pocos pasos puedes encontrar la solución técnica que necesitas.
+                </p>
+            </div>
+
+            <div class="process-timeline">
+                <div class="timeline-container">
+                    <div class="process-step" *ngFor="let step of steps; let i = index" data-aos="zoom-in"
+                        [attr.data-aos-delay]="i * 200" data-aos-duration="700" data-aos-easing="ease-out-back">
+                        <div class="step-number">{{ step.number }}</div>
+                        <div class="step-content">
+                            <div class="step-icon">
+                                <i [class]="step.icon"></i>
+                            </div>
+                            <h4 class="step-title">{{ step.title }}</h4>
+                            <p class="step-description">{{ step.description }}</p>
+                        </div>
+                        <div class="step-connector" *ngIf="i < steps.length - 1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="testimonials-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-badge">
+                    <i class="bi bi-chat-square-quote"></i>
+                    <span>Testimonios</span>
+                </div>
+                <h2 class="section-title">Lo Que Dicen Nuestros Usuarios</h2>
+                <p class="section-description">
+                    Miles de clientes y técnicos confían en nuestra plataforma para
+                    conectar y realizar proyectos exitosos.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" *ngFor="let testimonial of testimonials; let i = index">
+                    <div class="testimonial-card" data-aos="flip-up" [attr.data-aos-delay]="i * 150"
+                        data-aos-duration="800">
+                        <div class="testimonial-rating">
+                            <i class="bi bi-star-fill" *ngFor="let star of [].constructor(testimonial.rating)"></i>
+                        </div>
+                        <blockquote class="testimonial-text">
+                            "{{ testimonial.text }}"
+                        </blockquote>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+                            <div class="author-info">
+                                <h6 class="author-name">{{ testimonial.name }}</h6>
+                                <span class="author-role">{{ testimonial.role }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-bg-overlay"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="cta-content" data-aos="fade-up">
+                        <h2 class="cta-title">¿Listo para Comenzar?</h2>
+                        <p class="cta-description">
+                            Únete a miles de usuarios que ya están conectando y realizando
+                            proyectos exitosos en nuestra plataforma.
+                        </p>
+                        <div class="cta-actions">
+                            <a routerLink="/auth/register" class="btn btn-primary-tech btn-lg me-3">
+                                <i class="bi bi-rocket-takeoff"></i>
+                                Registrarse Gratis
+                            </a>
+                            <a routerLink="/auth/login" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                Iniciar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-badge">
+                    <i class="bi bi-envelope"></i>
+                    <span>Contacto</span>
+                </div>
+                <h2 class="section-title">¿Tienes Preguntas?</h2>
+                <p class="section-description">
+                    Estamos aquí para ayudarte. Contáctanos y te responderemos
+                    lo más pronto posible.
+                </p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-info">
+                        <div class="row g-4">
+                            <div class="col-md-4 text-center">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </div>
+                                    <h5>Email</h5>
+                                    <p>soporte@techmarket.com</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </div>
+                                    <h5>Teléfono</h5>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-clock-fill"></i>
+                                    </div>
+                                    <h5>Horario</h5>
+                                    <p>Lun - Vie: 9:00 - 18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
